@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Well Soon, He-Bubbles 🫧</title>
+  <style>
+    :root{
+      --bg1:#fff6e8; --bg2:#ffeef6; --card:#ffffff;
+      --text:#2b2b2b; --muted:#5b5b5b;
+      --a:#ff70a6; --b:#ffb703; --c:#5eead4;
+      --shadow:0 14px 40px rgba(0,0,0,.10);
+      --r:22px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    body{
+      margin:0;
+      color:var(--text);
+      background: radial-gradient(900px 600px at 20% 10%, rgba(255,183,3,.18), transparent 55%),
+                  radial-gradient(800px 600px at 80% 10%, rgba(255,112,166,.16), transparent 55%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+    .wrap{max-width:1000px; margin:0 auto; padding:26px 16px 70px;}
+    .top{
+      display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+    .chip{
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(0,0,0,.06);
+      padding:10px 14px; border-radius:999px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.06);
+      font-size:13px; color:var(--muted);
+    }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .hero{padding:26px 22px 18px;}
+    h1{margin:0 0 10px; font-size:36px; line-height:1.05;}
+    .sub{margin:0; color:var(--muted); line-height:1.6; font-size:15px;}
+    .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px;}
+    .btn{
+      border:0; cursor:pointer; font-weight:700;
+      padding:12px 14px; border-radius:16px;
+      background: rgba(255,112,166,.18);
+      border:1px solid rgba(255,112,166,.25);
+      color:#2b2b2b;
+      transition: transform .08s ease, filter .2s ease;
+      user-select:none;
+    }
+    .btn:active{transform: translateY(1px) scale(.99);}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(255,112,166,.25), rgba(255,183,3,.22), rgba(94,234,212,.20));
+      border-color: rgba(0,0,0,.06);
+    }
+    .grid{display:grid; grid-template-columns: 1.2fr .8fr; gap:16px;}
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr;} }
+    .box{padding:18px 18px;}
+    .mini{
+      background: rgba(0,0,0,.03);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:18px;
+      padding:14px 14px;
+    }
+    .label{font-size:13px; color:var(--muted);}
+    .value{font-size:15px; font-weight:800; margin-top:6px;}
+    .progress{height:12px; border-radius:999px; overflow:hidden; background: rgba(0,0,0,.06); border:1px solid rgba(0,0,0,.06);}
+    .bar{height:100%; width:68%; background: linear-gradient(90deg, var(--b), var(--a), var(--c));}
+    .sectionTitle{margin:0 0 10px; font-size:20px;}
+    .two{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+    @media (max-width: 700px){ .two{grid-template-columns:1fr;} }
+
+    /* Cute monkey-bubbles (simple CSS characters) */
+    .comic{padding:18px 18px 22px;}
+    .panels{display:grid; grid-template-columns: repeat(2, 1fr); gap:12px;}
+    @media (max-width: 800px){ .panels{grid-template-columns:1fr;} }
+    .panel{
+      border-radius:18px;
+      border:1px solid rgba(0,0,0,.06);
+      background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65));
+      box-shadow: 0 10px 24px rgba(0,0,0,.06);
+      padding:14px;
+      position:relative;
+      min-height:170px;
+      overflow:hidden;
+    }
+    .panel .cap{color:var(--muted); font-size:13px; line-height:1.5; margin-top:10px;}
+    .scene{display:flex; gap:12px; align-items:flex-end; justify-content:space-between;}
+    .bub{
+      width:86px; height:86px; border-radius:999px;
+      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(255,255,255,.55) 40%, rgba(255,255,255,.25));
+      border:1px solid rgba(0,0,0,.07);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.25);
+      position:relative;
+      flex:0 0 auto;
+    }
+    .monkey{
+      position:absolute; inset:12px;
+      border-radius:999px;
+      background: #ffd6a5;
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .ear{position:absolute; width:18px; height:18px; border-radius:999px; background:#ffd6a5; border:1px solid rgba(0,0,0,.06); top:10px;}
+    .ear.l{left:6px;} .ear.r{right:6px;}
+    .eye{position:absolute; width:8px; height:8px; border-radius:999px; background:#2b2b2b; top:26px;}
+    .eye.l{left:22px;} .eye.r{right:22px;}
+    .mouth{position:absolute; left:50%; top:44px; width:22px; height:14px; transform:translateX(-50%);
+      border-bottom:3px solid rgba(43,43,43,.8); border-radius:0 0 14px 14px;
+    }
+    .cheek{position:absolute; width:20px; height:16px; border-radius:999px; background:#ffcab1; opacity:.7; top:36px;}
+    .cheek.l{left:12px;} .cheek.r{right:12px;}
+    .tag{
+      position:absolute; left:12px; top:12px;
+      padding:8px 10px; border-radius:999px;
+      font-size:12px; font-weight:800;
+      background: rgba(255,183,3,.20);
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .tag.pink{background: rgba(255,112,166,.18);}
+    .tag.mint{background: rgba(94,234,212,.22);}
+    .bubbleText{
+      position:absolute; right:12px; top:12px;
+      max-width:60%;
+      background: rgba(255,255,255,.9);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:16px;
+      padding:10px 12px;
+      font-size:13px;
+      color:var(--muted);
+      box-shadow: 0 10px 24px rgba(0,0,0,.06);
+    }
+    .bubbleText strong{color:var(--text);}
+    .prop{
+      font-size:34px; line-height:1;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.08));
+    }
+
+    .travelCards{display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px;}
+    .tcard{
+      padding:14px 14px; border-radius:18px;
+      background: rgba(255,255,255,.75);
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 10px 24px rgba(0,0,0,.06);
+      font-weight:800;
+    }
+    .tcard span{display:block; font-size:12px; color:var(--muted); font-weight:700; margin-top:6px;}
+    .footerNote{
+      text-align:center; color:var(--muted); line-height:1.7;
+      padding:18px 12px 0;
+    }
+
+    /* confetti */
+    .confetti{
+      position:fixed; top:-10px; width:10px; height:14px; border-radius:2px;
+      opacity:.95; pointer-events:none; z-index:9999;
+      animation: fall linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="chip">🫧 Built by <strong>She-Bubbles</strong> for <strong>He-Bubbles</strong> (with love + chaos)</div>
+      <div class="chip" id="now">🕒 loading time…</div>
+    </div>
+
+    <div class="grid">
+      <!-- Left big column -->
+      <div class="card">
+        <div class="hero">
+          <h1>Get well soon, <span style="color:var(--a)">He-Bubbles</span> 🫧🐵</h1>
+          <p class="sub">
+            Status update: you’re temporarily under maintenance… and I’m your permanent support system.
+            <br><br>
+            Also: I miss you. Like, aggressively. So please heal fast (but properly) so we can go back to being
+            <strong>travel gremlins</strong>, <strong>chess rivals</strong>, and <strong>food thieves</strong>.
+          </p>
+
+          <div class="row">
+            <button class="btn primary" id="boost">Boost Morale ✨</button>
+            <button class="btn" id="move">Chess Move ♟️</button>
+            <span class="chip" id="status">🛠️ Status: Under maintenance</span>
+          </div>
+        </div>
+
+        <div class="box" style="display:grid; gap:12px;">
+          <div class="mini">
+            <div class="label">Recovery progress</div>
+            <div class="progress" aria-label="recovery progress"><div class="bar" id="bar"></div></div>
+            <div class="value" id="pct">68%</div>
+          </div>
+          <div class="mini">
+            <div class="label">Favorite trip</div>
+            <div class="value">Udaipur (last week) 🌅💛</div>
+            <div class="label" style="margin-top:6px;">Get well soon so we can do “next trip loading…” again.</div>
+          </div>
+        </div>
+
+        <!-- Comic -->
+        <div class="comic">
+          <div class="sectionTitle">The He-Bubbles × She-Bubbles Get-Well Comic 🫧📖</div>
+          <div class="panels">
+            <div class="panel">
+              <div class="tag">Panel 1</div>
+              <div class="bubbleText"><strong>He-Bubbles:</strong> *cough* …head hurts… tummy angry… 😵‍💫</div>
+              <div class="scene">
+                <div class="bub" title="He-Bubbles">
+                  <div class="monkey">
+                    <div class="ear l"></div><div class="ear r"></div>
+                    <div class="eye l"></div><div class="eye r"></div>
+                    <div class="cheek l"></div><div class="cheek r"></div>
+                    <div class="mouth" style="border-bottom-color: rgba(43,43,43,.45)"></div>
+                  </div>
+                </div>
+                <div class="prop">🤧🩹</div>
+              </div>
+              <div class="cap">He-Bubbles has entered “Sick Mode”. Symptoms: coughs, headache, and a very dramatic tummy (still cute).</div>
+            </div>
+
+            <div class="panel">
+              <div class="tag pink">Panel 2</div>
+              <div class="bubbleText"><strong>She-Bubbles:</strong> “I will make coffee! I can do this.”<br>Also She-Bubbles: 😤</div>
+              <div class="scene">
+                <div class="prop">☕🔥</div>
+                <div class="bub" title="She-Bubbles">
+                  <div class="monkey" style="background:#ffcad4;">
+                    <div class="ear l"></div><div class="ear r"></div>
+                    <div class="eye l"></div><div class="eye r"></div>
+                    <div class="cheek l"></div><div class="cheek r"></div>
+                    <div class="mouth"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="cap">She-Bubbles is a terrible cook… but a *top-tier* caregiver. Coffee attempt #1: questionable. Love level: maximum.</div>
+            </div>
+
+            <div class="panel">
+              <div class="tag mint">Panel 3</div>
+              <div class="bubbleText"><strong>She-Bubbles:</strong> “Bedtime story unlocked.”<br><strong>He-Bubbles:</strong> “Only if there are cuddles.”</div>
+              <div class="scene">
+                <div class="bub" title="She-Bubbles">
+                  <div class="monkey" style="background:#ffcad4;">
+                    <div class="ear l"></div><div class="ear r"></div>
+                    <div class="eye l"></div><div class="eye r"></div>
+                    <div class="cheek l"></div><div class="cheek r"></div>
+                    <div class="mouth"></div>
+                  </div>
+                </div>
+                <div class="prop">📚🫶</div>
+                <div class="bub" title="He-Bubbles">
+                  <div class="monkey">
+                    <div class="ear l"></div><div class="ear r"></div>
+                    <div class="eye l"></div><div class="eye r"></div>
+                    <div class="cheek l"></div><div class="cheek r"></div>
+                    <div class="mouth" style="border-bottom-color: rgba(43,43,43,.6)"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="cap">Diagnostics show bedtime stories + soft cuddles = measurable improvement (She-Bubbles is basically science).</div>
+            </div>
+
+            <div class="panel">
+              <div class="tag">Panel 4</div>
+              <div class="bubbleText"><strong>System message:</strong> Recovery + love syncing…<br><strong>Next:</strong> travel + chess + dancing 💛</div>
+              <div class="scene">
+                <div class="prop">🫂✨</div>
+                <div class="prop">✈️♟️💃</div>
+              </div>
+              <div class="cap">Final panel spoiler: He-Bubbles gets well soon, and the Bubbles go back to traveling, laughing, dancing, and fighting for fries.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Travel -->
+        <div class="box">
+          <div class="sectionTitle">Get well soon so we can travel again ✈️💛</div>
+          <div class="travelCards">
+            <div class="tcard">Dehradun 🌿 <span>green walks + happy chaos</span></div>
+            <div class="tcard">Mussoorie ☁️ <span>cold air + warm hands</span></div>
+            <div class="tcard">Rishikesh 🌊 <span>river vibes + peace mode</span></div>
+            <div class="tcard">Landour 📖 <span>quiet streets + loud laughter</span></div>
+            <div class="tcard">Udaipur 🌅 <span>last week = core memory</span></div>
+          </div>
+        </div>
+
+        <!-- Fun us -->
+        <div class="box">
+          <div class="sectionTitle">Us being us: certified chaos edition 💦🍟💃</div>
+          <div class="two">
+            <div class="mini">
+              <div class="value">Water gun wars 🔫</div>
+              <div class="label">Rules: none. Winners: both (because laughing).</div>
+            </div>
+            <div class="mini">
+              <div class="value">Fighting for food 🍟</div>
+              <div class="label">You steal my fries. I steal your heart. Fair trade.</div>
+            </div>
+            <div class="mini">
+              <div class="value">Dancing together 💃</div>
+              <div class="label">Skill level: questionable. Joy level: elite.</div>
+            </div>
+            <div class="mini">
+              <div class="value">Chess together ♟️</div>
+              <div class="label">I’m not saying I’ll beat you… but I will look cute trying.</div>
+            </div>
+          </div>
+
+          <div class="footerNote">
+            He-Bubbles, I love you lots and lots. Please rest. Please heal.
+            <br>
+            Your only job today is to get better — She-Bubbles will handle the love logistics 🫧💛
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="card">
+        <div class="box" style="display:grid; gap:12px;">
+          <div class="mini">
+            <div class="label">She-Bubbles care package</div>
+            <div class="value">Rest + hydration + meds + cuddles (non-negotiable)</div>
+          </div>
+
+          <div class="mini">
+            <div class="label">Today’s affirmation</div>
+            <div class="value">“My He-Bubbles will be back online soon.” ✅</div>
+          </div>
+
+          <div class="mini">
+            <div class="label">Tiny to-do list for He-Bubbles</div>
+            <div class="value" style="font-size:14px; font-weight:700; color:var(--muted); line-height:1.7;">
+              ✅ sip water<br>
+              ✅ eat something small<br>
+              ✅ sleep like it’s a feature<br>
+              ✅ text She-Bubbles “I did it” 🫶
+            </div>
+          </div>
+
+          <div class="mini">
+            <div class="label">Add your cartoon photos later</div>
+            <div class="value" style="font-size:14px; font-weight:700; color:var(--muted); line-height:1.7;">
+              Tip: upload cartoon images into the repo and reference them like:<br>
+              <span style="font-weight:900; color:#333;">&lt;img src="he-bubbles.png"&gt;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // time chip
+  const nowEl = document.getElementById('now');
+  function tick(){
+    const d = new Date();
+    nowEl.textContent = "🕒 " + d.toLocaleString();
+  }
+  tick(); setInterval(tick, 1000);
+
+  // confetti
+  function confettiBurst(count=70){
+    for(let i=0;i<count;i++){
+      const c=document.createElement('div');
+      c.className='confetti';
+      c.style.left=(Math.random()*100)+'vw';
+      c.style.animationDuration=(Math.random()*1.8+1.2)+'s';
+      c.style.background=`hsl(${Math.random()*360}, 90%, 65%)`;
+      c.style.width=(Math.random()*8+6)+'px';
+      c.style.height=(Math.random()*10+8)+'px';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 3500);
+    }
+  }
+
+  // morale + progress
+  const sweet = [
+    "He-Bubbles, you heal. I’ll do the worrying. 💛",
+    "If love was medicine, you’d be discharged already. 🫧",
+    "Get well soon so I can steal your hoodie again. (Respectfully.)",
+    "Next trip loading… and you’re coming with me. ✈️",
+    "Doctor’s orders: rest. Girlfriend’s orders: cuddles."
+  ];
+  let pct = 68;
+  const pctEl = document.getElementById('pct');
+  const barEl = document.getElementById('bar');
+  const statusEl = document.getElementById('status');
+
+  document.getElementById('boost').addEventListener('click', ()=>{
+    confettiBurst();
+    alert("✨ " + sweet[Math.floor(Math.random()*sweet.length)]);
+    pct = Math.min(100, pct + Math.floor(Math.random()*5 + 2));
+    pctEl.textContent = pct + "%";
+    barEl.style.width = pct + "%";
+    statusEl.textContent = pct >= 95 ? "✅ Status: Almost back online" : "🛠️ Status: Under maintenance";
+  });
+
+  document.getElementById('move').addEventListener('click', ()=>{
+    confettiBurst(40);
+    alert("♟️ She-Bubbles plays: 'cuddle check'.\nHe-Bubbles responds: 'accepted'.\nResult: love wins. 💛");
+  });
+</script>
+</body>
+</html>
